@@ -1,5 +1,5 @@
 export function draw(basic,adjusted,months){
- const c=el('chart'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(300,rect.width),h=260;c.width=w*dpr;c.height=h*dpr;
+ const c=document.getElementById('chart'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(300,rect.width),h=260;c.width=w*dpr;c.height=h*dpr;
  const ctx=c.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
  const pad={l:64,r:15,t:18,b:35},lo=Math.min(0,...basic,...adjusted),hi=Math.max(0,...basic,...adjusted),range=hi-lo||1;
  const X=i=>pad.l+(w-pad.l-pad.r)*i/months,Y=v=>pad.t+(h-pad.t-pad.b)*(hi-v)/range;
